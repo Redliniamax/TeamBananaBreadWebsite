@@ -51,12 +51,15 @@ export function SiteHeader() {
           href="#top"
           className="group flex items-center gap-3 rounded-full py-1 pr-3"
         >
+          {/* logo-mark.png is pre-rendered at 96px — exactly 2x its display
+              size — so the image optimizer has nothing left to do. */}
           <Image
-            src="/logo.webp"
+            src="/logo-mark.png"
             alt=""
             width={44}
             height={44}
             priority
+            unoptimized
             className="h-11 w-11 rounded-full ring-2 ring-ember-500/40 transition group-hover:ring-banana-300/70"
           />
           <span className="font-display text-lg leading-tight font-extrabold tracking-tight text-cream-100 sm:text-xl">

@@ -107,11 +107,22 @@ and all scroll animations disabled under `prefers-reduced-motion`.
 
 ### Generated assets
 
-`src/app/icon.png` and `src/app/apple-icon.png` are generated from
-`public/logo.webp`. To regenerate after changing the logo:
+Three assets are derived from `public/logo.webp`:
+
+| File                     | Size    | Purpose                        |
+| ------------------------ | ------- | ------------------------------ |
+| `src/app/icon.png`       | 192×192 | Favicon                        |
+| `src/app/apple-icon.png` | 180×180 | iOS home-screen icon           |
+| `public/logo-mark.png`   | 96×96   | Header and footer logo         |
+
+`logo-mark.png` is rendered at exactly 2× its display size and used with
+`unoptimized`, so the small marks skip the image optimizer entirely rather than
+round-tripping a 50 KB source to produce a 40px thumbnail.
+
+To regenerate all three after changing the logo:
 
 ```bash
-node -e "const s=require('sharp');s('public/logo.webp').resize(192,192).png({compressionLevel:9,palette:true}).toFile('src/app/icon.png').then(()=>s('public/logo.webp').resize(180,180).png().toFile('src/app/apple-icon.png'))"
+node -e "const s=require('sharp');const p={compressionLevel:9,palette:true};Promise.all([s('public/logo.webp').resize(192,192).png(p).toFile('src/app/icon.png'),s('public/logo.webp').resize(180,180).png().toFile('src/app/apple-icon.png'),s('public/logo.webp').resize(96,96).png(p).toFile('public/logo-mark.png')]).then(()=>console.log('done'))"
 ```
 
 The social share card at `src/app/opengraph-image.tsx` is rendered at build time

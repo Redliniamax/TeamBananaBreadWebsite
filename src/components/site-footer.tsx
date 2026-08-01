@@ -7,10 +7,11 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <Image
-            src="/logo.webp"
+            src="/logo-mark.png"
             alt=""
             width={40}
             height={40}
+            unoptimized
             className="h-10 w-10 rounded-full ring-1 ring-crust-700"
           />
           <div>
