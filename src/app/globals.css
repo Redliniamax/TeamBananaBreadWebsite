@@ -1,26 +1,152 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Team Banana Bread — brand tokens.
+ * The palette is sampled from the studio logo: burnt-orange crust, toasted
+ * amber, banana yellow, and the berry accents scattered across the bread.
+ */
+@theme {
+  /* Warm dark neutrals — the "crust" the whole site sits on. */
+  --color-crust-950: #140904;
+  --color-crust-900: #1d0e08;
+  --color-crust-850: #241310;
+  --color-crust-800: #2c1811;
+  --color-crust-700: #3d2318;
+  --color-crust-600: #56331f;
+
+  /* Signature oranges. */
+  --color-ember-600: #d4500f;
+  --color-ember-500: #f26a1f;
+  --color-ember-400: #ff8a3d;
+  --color-toast-400: #f9a63f;
+
+  /* Banana + cream. */
+  --color-banana-300: #ffd75e;
+  --color-cream-100: #f8e6cc;
+  --color-cream-200: #e8cda9;
+
+  /* Fruit accents, used one-per-game. */
+  --color-berry-500: #d1332e;
+  --color-blueberry-500: #4a86dd;
+  --color-leaf-500: #8bc34a;
+
+  --color-background: var(--color-crust-950);
+  --color-foreground: var(--color-cream-100);
+
+  --font-display: var(--font-baloo), ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.5rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ---------------------------------------------------------------- base --- */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  /* Next 16 no longer overrides smooth scrolling on route changes unless asked. */
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-crust-950);
+  color: var(--color-cream-100);
+  font-family: var(--font-sans);
+  /* A faint bakery-tile grid, echoing the checkered field behind the logo. */
+  background-image:
+    radial-gradient(
+      ellipse 80% 60% at 50% -10%,
+      color-mix(in oklab, var(--color-ember-600) 26%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--color-toast-400) 5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--color-toast-400) 5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 100% 60rem, 4rem 4rem, 4rem 4rem;
+  background-repeat: no-repeat, repeat, repeat;
+  background-attachment: scroll, fixed, fixed;
+}
+
+::selection {
+  background-color: var(--color-ember-500);
+  color: var(--color-crust-950);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-banana-300);
+  outline-offset: 3px;
+  border-radius: 0.35rem;
+}
+
+/* ------------------------------------------------------------ utilities --- */
+
+/* Warm gradient text used for section eyebrows and the wordmark. */
+.text-toasted {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-banana-300),
+    var(--color-toast-400) 45%,
+    var(--color-ember-400)
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+/* Scroll-reveal: elements start shifted and fade in when observed. */
+.reveal {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Without JS the observer never fires, so show everything up front. */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-1.25rem) rotate(2deg);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-float-slow {
+    animation: none;
+  }
 }
